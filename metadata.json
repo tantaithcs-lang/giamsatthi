@@ -1,0 +1,6 @@
+{
+  "name": "Giám Sát Thi Cử AI",
+  "description": "Hệ thống giám sát thi cử trực tuyến chạy AI nhận diện khuôn mặt cục bộ 100% trên trình duyệt bằng camera thật WebRTC và Camera IP.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

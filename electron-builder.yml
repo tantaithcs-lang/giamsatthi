@@ -1,0 +1,60 @@
+appId: vn.giamsatthicu.ai
+productName: Giam Sat Thi Cu AI
+copyright: Copyright © 2026 Giam Sat Thi Cu AI
+asar: true
+asarUnpack:
+  - build/icon.png
+
+directories:
+  buildResources: build
+  output: release
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - build/icon.png
+  - package.json
+
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Giam Sat Thi Cu AI
+  artifactName: GiamSatThiCuAI-Setup-${version}.${ext}
+
+portable:
+  artifactName: GiamSatThiCuAI-Portable-${version}.${ext}
+
+mac:
+  icon: build/icon.png
+  category: public.app-category.education
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    NSCameraUsageDescription: Ung dung Giam Sat Thi Cu AI can quyen truy cap Camera de giam sat thi truc tiep cuc bo tren thiet bi.
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+    - target: zip
+      arch:
+        - arm64
+        - x64
+
+dmg:
+  artifactName: GiamSatThiCuAI-${version}-${arch}.${ext}
